@@ -1,0 +1,53 @@
+# --- Core ---
+ENV=development
+SECRET_KEY=change-me-to-a-long-random-string
+DATA_DIR=./data
+FRONTEND_ORIGINS=http://localhost:3000
+PUBLIC_BASE_URL=http://localhost:8000
+ACCESS_TOKEN_EXPIRE_MINUTES=10080
+MAX_UPLOAD_MB=2048
+JOB_WORKERS=2
+
+# SQLite by default. Production example:
+# DATABASE_URL=postgresql+psycopg://minzz:minzz@postgres:5432/minzz
+DATABASE_URL=sqlite:///./data/minzz.db
+# REDIS_URL=redis://localhost:6379/0
+
+# --- FFmpeg ---
+# FFMPEG_BINARY=C:\ffmpeg\bin\ffmpeg.exe
+# FONT_FILE=C:\Windows\Fonts\arial.ttf
+
+# --- OpenAI (images, TTS, STT, optional LLM) ---
+OPENAI_API_KEY=
+OPENAI_BASE_URL=https://api.openai.com/v1
+OPENAI_IMAGE_MODEL=gpt-image-1
+OPENAI_LLM_MODEL=gpt-4o-mini
+OPENAI_TTS_MODEL=gpt-4o-mini-tts
+OPENAI_STT_MODEL=whisper-1
+
+# --- LLM (any OpenAI-compatible endpoint) ---
+# Falls back to OPENAI_API_KEY / OPENAI_BASE_URL / OPENAI_LLM_MODEL when empty.
+LLM_API_KEY=
+LLM_BASE_URL=
+LLM_MODEL=
+
+# --- Replicate (image / video / upscale / music) ---
+REPLICATE_API_TOKEN=
+REPLICATE_IMAGE_MODEL=black-forest-labs/flux-schnell
+REPLICATE_VIDEO_MODEL=minimax/video-01
+REPLICATE_UPSCALE_MODEL=nightmareai/real-esrgan
+REPLICATE_MUSIC_MODEL=meta/musicgen
+
+# --- Defaults ---
+DEFAULT_IMAGE_PROVIDER=auto
+DEFAULT_VIDEO_PROVIDER=replicate
+DEFAULT_VIDEO_SECONDS=6
+OUTPUT_WIDTH=1920
+OUTPUT_HEIGHT=1080
+OUTPUT_FPS=30
+
+# --- Cost estimates (USD, shown before generation; verify with providers) ---
+COST_OPENAI_IMAGE=0.08
+COST_REPLICATE_IMAGE=0.01
+COST_VIDEO_PER_SECOND=0.09
+COST_LLM_PER_1K_TOKENS=0.001
